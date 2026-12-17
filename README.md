@@ -1,6 +1,6 @@
 # Kit de skills do curso Do Prompt ao Play
 
-As skills que o curso usa para sair de um reel de referência até o prompt de produção do vídeo. Uso exclusivo dos alunos do curso.
+As skills que o curso usa para sair de um reel de referência até o vídeo postado. Uso exclusivo dos alunos do curso.
 
 | Skill | O que faz |
 |---|---|
@@ -13,6 +13,7 @@ As skills que o curso usa para sair de um reel de referência até o prompt de p
 | `prompt-do-molde` | Narração → `PROMPT_PRODUCAO.txt` com 3 direções visuais e prévia de 10 s de cada. |
 | `produzir-reel` | `/produzir-reel <tema>`: lê o `PROMPT_PRODUCAO.txt` da pasta (sem colar nada), confere a pasta, faz as 3 prévias, espera a escolha e produz o vídeo. |
 | `catalogo-estilos` | Receitas, quadros e código dos estilos visuais (maquete tilt-shift, toon 3D, fliperama, fotorreal...). |
+| `postar-video` | `/postar-video <tema>`: confere o vídeo pronto, adapta o texto para cada rede, prepara Instagram, YouTube Shorts e TikTok e publica depois de um ok seu. |
 
 ## Instalar
 
@@ -25,7 +26,7 @@ cp -r do-prompt-ao-play-kit/*/ ~/.claude/skills/
 
 Depois, abra o Claude Code e peça: **"configura meu perfil de criador"**. A skill `perfil-criador` faz as perguntas e salva o arquivo.
 
-O que as skills precisam no computador (o prompt 1 da aula 3 instala): Python 3.11+, `ffmpeg`, `yt-dlp`, `faster-whisper`, `opencv-python`, `numpy`, `Pillow`, Node.js 20+ (para Remotion e Three.js).
+O que as skills precisam no computador (o prompt 1 da aula 3 instala): Python 3.11+, `ffmpeg`, `yt-dlp`, `faster-whisper`, `opencv-python`, `numpy`, `Pillow`, Node.js 20+ (para Remotion e Three.js). A `postar-video` usa também `requests` (Python) e a extensão Claude in Chrome, no Chrome ou no Edge.
 
 ## Atualizar
 
@@ -38,7 +39,7 @@ O seu perfil fica fora das pastas das skills, então atualizar não apaga nada s
 ## Montar o zip do kit (para a área de downloads da plataforma)
 
 ```bash
-git archive --format=zip -o kit-skills-do-prompt-ao-play.zip HEAD -- perfil-criador analisar-reel roteiro-viral narracao-do-molde narracao-elevenlabs checar-viral prompt-do-molde produzir-reel catalogo-estilos
+git archive --format=zip -o kit-skills-do-prompt-ao-play.zip HEAD -- perfil-criador analisar-reel roteiro-viral narracao-do-molde narracao-elevenlabs checar-viral prompt-do-molde produzir-reel catalogo-estilos postar-video
 ```
 
 O zip abre uma pasta por skill, pronta para ir para `~/.claude/skills/`.
